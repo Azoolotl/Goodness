@@ -37,7 +37,9 @@ jobs:
       - name: Project's own logic tests
         if: matrix.mod == 'heaven-hell'
         continue-on-error: true
-        run: cd work && sh test.sh 2>&1 | sed 's/^/LOGIC: /'
+        run: |
+          cd work
+          sh test.sh 2>&1 | sed 's/^/LOGIC: /'
       - name: Smoke test dedicated server
         run: |
           cd work
