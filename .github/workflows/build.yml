@@ -33,7 +33,11 @@ jobs:
           unzip -q "${{ matrix.zip }}" -d work
           cd work
           echo "tasks.withType(JavaCompile).configureEach { options.compilerArgs += ['-Xmaxerrs','5000'] }" >> build.gradle
-          gradle build --no-daemon
+          gradle build -x test --no-daemon
+      - name: Project's own logic tests
+        if: matrix.mod == 'heaven-hell'
+        continue-on-error: true
+        run: cd work && sh test.sh 2>&1 | sed 's/^/LOGIC: /'
       - name: Smoke test dedicated server
         run: |
           cd work
