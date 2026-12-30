@@ -1,0 +1,32 @@
+plugins {
+    id 'java-library'
+}
+
+group = 'com.azoolotl'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+tasks.jar {
+    archiveBaseName = 'goodness'
+    manifest {
+        attributes(
+            'Implementation-Title': 'Goodness',
+            'Implementation-Version': project.version
+        )
+    }
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
